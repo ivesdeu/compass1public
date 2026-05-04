@@ -1,0 +1,68 @@
+/* Omit @tailwind base to avoid injecting global resets into the mixed vanilla + React app. */
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Token bridge — maps app-shell CSS variables to shadcn/Radix names used by
+   the PromptBox primitives (popover, tooltip). Scoped to the composer root so
+   nothing leaks into the rest of the app.
+   --------------------------------------------------------------------------- */
+#advisor-react-composer-root,
+[data-radix-popper-content-wrapper] {
+  --background: 0 0% 100%;
+  --foreground: 240 6% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 10%;
+  --muted-foreground: 240 4% 46%;
+  --accent: 240 5% 96%;
+  --accent-foreground: 240 6% 10%;
+  --border: 240 5% 90%;
+  --ring: 240 6% 10%;
+  --radius: 0.625rem;
+}
+
+/* Match dashboard `html[data-color-scheme="dark"]` (app theme, not OS media). */
+html[data-color-scheme='dark'] #advisor-react-composer-root,
+html[data-color-scheme='dark'] [data-radix-popper-content-wrapper] {
+  --background: 240 6% 10%;
+  --foreground: 0 0% 98%;
+  --popover: 240 6% 10%;
+  --popover-foreground: 0 0% 98%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 217 19% 17%;
+  --accent-foreground: 0 0% 98%;
+  --border: 217 19% 24%;
+  --ring: 215 20% 65%;
+}
+
+#advisor-react-composer-root {
+  width: 100%;
+}
+
+/* Composer chrome comes from PromptBox (Tailwind). Scoped resets only below. */
+
+/* Textarea: no browser default box-shadow / appearance on Safari */
+#advisor-react-composer-root textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
+}
+
+/* Flat toolbar: no embossed / default button chrome inside the composer island */
+#advisor-react-composer-root button {
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
+}
+
+/* Popover and tooltip use Tailwind utility classes from the component; ensure
+   the root has font-family so sub-portals inherit correctly. */
+[data-radix-popper-content-wrapper] {
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  font-size: 14px;
+}
+
+/* Smooth send-button disabled transition */
+#advisor-react-composer-root button:disabled {
+  cursor: not-allowed;
+}
